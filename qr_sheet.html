@@ -1,0 +1,20 @@
+<!DOCTYPE html>
+<html lang="en"><head><meta charset="utf-8"><title>Printable QR boards</title>
+<style>
+body{font-family:system-ui,sans-serif;margin:20px;color:#111}
+.g{display:grid;grid-template-columns:repeat(auto-fill,minmax(260px,1fr));gap:14px}
+.b{background:#0a4d9c;color:#fff;border:5px solid #fff;outline:3px solid #0a4d9c;border-radius:12px;padding:14px;text-align:center;break-inside:avoid}
+.b img{background:#fff;padding:6px;border-radius:8px;width:150px;height:150px}
+.b h2{margin:0 0 4px;font-size:16px}.b p{margin:4px 0;font-size:13px}
+.p{display:inline-block;background:#fff;color:#0a4d9c;font-weight:800;border-radius:6px;padding:0 9px;margin-right:6px}
+@media print{.np{display:none}}
+</style></head><body>
+<p class="np"><a href="/">Back</a> · <button onclick="print()">Print boards</button> · QR codes point to {{ base }}. Set BASE_URL to your real domain before printing.</p>
+<div class="g">
+{% for z in zones %}
+<div class="b"><h2><span class="p">P</span>SMART PARKING – NAGPUR</h2>
+<p><b>{{ z.area|upper }} · {{ z.name }}</b></p>
+<img src="/qr/zone/{{ z.id }}.png" alt="QR for {{ z.id }}">
+<p>Scan to find parking</p><p>Zone {{ z.id }}</p></div>
+{% endfor %}
+</div></body></html>

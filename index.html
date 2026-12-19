@@ -1,0 +1,79 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>Smart Side-Lane Parking · Nagpur</title>
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="theme-color" content="#0a4d9c">
+<meta name="description" content="Find legal, free side-lane parking next to Nagpur's busiest main roads. Scan a QR, see live availability, navigate there.">
+<link rel="icon" href="data:image/svg+xml,<svg xmlns=%22http://www.w3.org/2000/svg%22 viewBox=%220 0 100 100%22><rect width=%22100%22 height=%22100%22 rx=%2220%22 fill=%22%230a4d9c%22/><text x=%2250%22 y=%2275%22 font-size=%2270%22 font-weight=%22800%22 text-anchor=%22middle%22 fill=%22white%22 font-family=%22sans-serif%22>P</text></svg>">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:wght@400;600;800&display=swap">
+<link rel="stylesheet" href="{{ url_for('static', filename='style.css') }}">
+</head>
+<body>
+<div class="kerb" aria-hidden="true"></div>
+<div class="wrap">
+<header>
+  <div class="top">
+    <div class="brand"><span class="logo" aria-hidden="true">P</span>
+      <div><h1>Smart Side-Lane Parking</h1><p class="sub">Nagpur · Sitabuldi, Dharampeth, Sadar</p></div></div>
+    <div id="live" class="live" role="status">Connecting…</div>
+  </div>
+  <div class="tabs" role="tablist">
+    <button class="tab" role="tab" data-tab="driver" aria-selected="true">Driver</button>
+    <button class="tab" role="tab" data-tab="att" aria-selected="false">Attendant</button>
+    <button class="tab" role="tab" data-tab="nmc" aria-selected="false">NMC dashboard</button>
+  </div>
+</header>
+
+<section id="v-driver">
+  <div id="stats" class="stats"></div>
+  <ol class="steps" aria-label="How it works">
+    <li><b>1</b> Scan the board</li><li><b>2</b> Pick a free lane</li><li><b>3</b> Navigate there</li><li><b>4</b> Park legally</li>
+  </ol>
+  <div class="chips" id="areas" aria-label="Area"></div>
+  <div class="board" id="board"></div>
+  <div id="res" hidden>
+    <div id="atzone"></div>
+    <div class="chips" id="veh" aria-label="Vehicle type"></div>
+    <div class="grid">
+      <div>
+        <div class="card"><h3>Side lanes near the main road</h3><div id="map"></div><div class="mut">Schematic. Tap a lane to select it.</div></div>
+        <div id="zones"></div>
+      </div>
+      <div><div id="detail"></div><div id="route"></div></div>
+    </div>
+  </div>
+</section>
+
+<section id="v-att" hidden><div id="attBody"></div></section>
+<section id="v-nmc" hidden><div id="nmcBody"></div></section>
+
+<div id="nmcStatic" hidden>
+  <div class="card"><h3>How we will know it works</h3>
+    <div class="scroll"><table>
+      <tr><th>Measure</th><th>Before pilot</th><th>After pilot</th><th>Hypothetical target</th></tr>
+      <tr><td>Vehicles parked on main street (peak hour)</td><td>Count on day 0</td><td>Count at week 4</td><td>Fewer than before</td></tr>
+      <tr><td>Average search time</td><td>Stopwatch sample of 30 drivers</td><td>Same sample</td><td>12 min to 5 min</td></tr>
+      <tr><td>Side-lane utilisation</td><td>Count</td><td>This dashboard</td><td>Higher than before</td></tr>
+      <tr><td>Illegal parking incidents</td><td>Challans or reports</td><td>Challans or reports</td><td>Fewer than before</td></tr>
+    </table></div>
+    <p class="mut">Targets are hypothetical goals, not measured results.</p>
+  </div>
+  <div class="card"><h3>Start small, then grow</h3>
+    <div class="road">
+      <div><span class="badge">Phase 1: pilot</span><p class="mut">One area (Sitabuldi), printed QR boards, attendants update counts by hand.</p></div>
+      <div><span class="badge">Phase 2: drivers help</span><p class="mut">A second QR at each lane lets drivers report arrival and departure. Attendants verify. Extend to Dharampeth and Sadar.</p></div>
+      <div><span class="badge">Phase 3: sensors</span><p class="mut">Only where pilot data shows it pays off, add low-cost vehicle-presence sensors to busy lanes.</p></div>
+    </div>
+    <p class="mut">Rule: only NMC-approved, legally usable spaces are ever listed. An empty lane is not automatically a parking lane.</p>
+  </div>
+</div>
+<footer class="foot">Prototype with illustrative data. Zone names, counts, fees and coordinates are placeholders, not live parking data.</footer>
+</div>
+<div id="toast" role="status" aria-live="polite"></div>
+<script>window.BOOT = {{ boot|tojson }};</script>
+<script src="{{ url_for('static', filename='nav.js') }}"></script>
+<script src="{{ url_for('static', filename='app.js') }}"></script>
+</body>
+</html>
